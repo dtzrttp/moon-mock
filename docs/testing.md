@@ -13,6 +13,7 @@
 | 当前 CLI 兼容脚本 | JS/native 各23条命令通过 | `node tools/cli-smoke.mjs js` 或 `native` |
 | 公开0.1.0历史验证 | 独立消费方、发行 ZIP 各10/10；注册表样例10/10 | 见 `release.md` 及 2026-11-22 提交记录 |
 | 公开0.2.0注册表验证 | 公开安装CLI并生成/检查三份mock；JS/native消费方各10/10 | `node tools/registry-smoke.mjs 0.2.0`；证据见 `releases/0.2.0-install.json` |
+| 公开0.2.1注册表验证 | RC1工具链下从公开注册表安装CLI并生成/检查三份mock；JS/native消费方各10/10 | `node tools/registry-smoke.mjs 0.2.1`；证据见 `releases/0.2.1-install.json` |
 | 真实项目固定版本接入（历史） | Exa SDK 2/2；moondb 5/5 | 见 adoption.md；不代表本轮 main 新增API |
 
 ## 2026-11-24 本地复核补充
@@ -78,6 +79,8 @@ JS 与 native 均覆盖协作式异步执行。操作系统多线程共享 mock 
 | `moon bench runtime generator --target js --release --deny-warn --build-only`；相同命令使用 `--target native` | 两后端基准构建成功；native 编译上游 async C 文件有 `EINVAL` 宏重定义警告 |
 | `node tools/package-smoke.mjs js` / `native` | 每个目标从源码 ZIP 解压后构建与消费 10/10 通过 |
 
-首次独立 JS 消费方运行在下载既有依赖时遇到 TLS 连接提前关闭；不改源码重试后通过，随后 JS/native 消费方及打包测试均通过。Windows native 编译上游 async C 代码仍输出原有 `EINVAL` 宏重定义提示；MoonBit `--deny-warn` 检查和测试均无警告。公开 Mooncakes `0.2.0` 未重发，仍是先前 `0.10.18` 工具链下的发行证据。
+首次独立 JS 消费方运行在下载既有依赖时遇到 TLS 连接提前关闭；不改源码重试后通过，随后 JS/native 消费方及打包测试均通过。Windows native 编译上游 async C 代码仍输出原有 `EINVAL` 宏重定义提示；MoonBit `--deny-warn` 检查和测试均无警告。公开 Mooncakes `0.2.0` 保留为先前 `0.10.18` 工具链下的历史发行证据；当前版本 `0.2.1` 已使用 RC1 工具链发布，元数据和独立消费测试见 `release.md`。
 
 同一提交 `22b77bcb79a03383f3bbb795a75554a22d408b37` 的 [GitHub Actions 运行 46378321250](https://github.com/dtzrttp/moon-mock/actions/runs/46378321250) 已在 Ubuntu 完成：JS job 用时 1分02秒，native job 用时 3分18秒，两个 job 均成功。远程工作流实际执行了固定版本安装、格式检查、JS/native 静态检查、全量测试、构建、CLI/批量流程、消费方、基准构建及 ZIP 消费检查。
+
+同日，版本更新提交 `d049513c4468255734c8e858154ed8967c1fd63b` 的 [GitHub Actions 运行 46380537158](https://github.com/dtzrttp/moon-mock/actions/runs/46380537158) 也已完成，JS/native 两个 job 均成功。该提交把 `moon.mod` 更新为 `0.2.1` 并固定 RC1 兼容依赖；`moon publish` 正式发布后，`node tools/registry-smoke.mjs 0.2.1` 从公开注册表重新安装包，双后端消费测试各10/10通过，原始证据见 `releases/0.2.1-install.json`。

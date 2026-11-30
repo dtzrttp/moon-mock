@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.2.1 · 2026-11-30
+
+- 更新 MoonBit 官方 parser/lexer 依赖并迁移至 MoonBit 1.0.0-rc1 工具链；同步维护 CI 固定版本和兼容性验证。
+- 发布到 Mooncakes `dtzrttp/moon-mock@0.2.1`；JS/native CI 均通过，公开注册表安装消费方双后端各10/10通过。详情见 `docs/release.md`。
+
 ## 0.2.0 · 2026-11-24
 
 - 新增 `matchers` 包，提供文本/整数范围、Option/Result、元组投影、数组精确/存在/全匹配和重复值一一无序匹配；通过延迟捕获与通知解决组合匹配中的可变数组和重入顺序问题。

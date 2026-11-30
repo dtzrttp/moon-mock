@@ -1,5 +1,17 @@
 # Mooncakes 公开发行记录
 
+## 0.2.1 · 2026-11-30
+
+由指定账号 `dtzrttp` 正式发布，模块为[dtzrttp/moon-mock@0.2.1](https://mooncakes.io/docs/dtzrttp/moon-mock%400.2.1)。发行源码提交为 `d049513c4468255734c8e858154ed8967c1fd63b`，Git 标签 [`v0.2.1`](https://github.com/dtzrttp/moon-mock/tree/v0.2.1) 指向该提交。源码的 [GitHub Actions 双后端 CI](https://github.com/dtzrttp/moon-mock/actions/runs/46380537158) 已通过；CI 固定 `moonc v1.0.0-rc1+3c0520448`。
+
+发布前已执行 `moon publish --dry-run`，包内 `moon check` 通过；正式 `moon publish` 返回 `200 OK`。随后用 `moon view dtzrttp/moon-mock@0.2.1 --json` 确认该版本未撤回且为最新版本，注册表元数据中的许可证为 Apache-2.0，依赖版本与本次 `moon.mod` 一致。公开注册表 SHA-256：
+
+```text
+8d6329608b1bc14058a338f36254a10e3055b0a92a6cf2b694acbd16e2bd00c5
+```
+
+实际运行 `node tools/registry-smoke.mjs 0.2.1`，在全新消费工作区从 Mooncakes 下载并安装 CLI，再生成、校验三份 mock；消费方最终解析到公开的 `dtzrttp/moon-mock@0.2.1`。JS 与 native 各 10/10 测试通过。完整注册表元数据、依赖树和原始测试输出见[0.2.1安装证据](releases/0.2.1-install.json)。
+
 ## 0.2.0 · 2026-11-24
 
 由用户指定账号 `dtzrttp` 发布，模块为[dtzrttp/moon-mock@0.2.0](https://mooncakes.io/docs/dtzrttp/moon-mock%400.2.0)。发行源码提交为 `378d0e10f2d1bcd19faa8321ca34cf779fda933d`；该提交的 [GitHub Actions 双后端 CI](https://github.com/dtzrttp/moon-mock/actions/runs/45311793677) 均成功。

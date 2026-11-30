@@ -141,4 +141,4 @@ node tools/package-smoke.mjs js
 node tools/package-smoke.mjs native
 ```
 
-脚本检查 ZIP 的源码、许可证及路径，解压到新的临时目录，再从发行包构建 CLI 并在全新消费模块执行十项接入测试。native 流程还通过 `moon install ./cmd/moon-mock --bin <临时目录>` 验证安装产物可执行。`node tools/registry-smoke.mjs 0.2.0` 进一步从公开注册表下载运行库与 CLI，在没有本地模块替换的全新工作区验证生成和双后端测试。
+脚本检查 ZIP 的源码、许可证及路径，解压到新的临时目录，再从发行包构建 CLI 并在全新消费模块执行十项接入测试。native 流程还通过 `moon install ./cmd/moon-mock --bin <临时目录>` 验证安装产物可执行。`node tools/registry-smoke.mjs 0.2.1` 进一步从公开注册表下载运行库与 CLI，在没有本地模块替换的全新工作区验证生成和双后端测试。

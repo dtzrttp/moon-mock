@@ -4,9 +4,25 @@
 
 ## 结论
 
-仓库结构清楚，README 可从安装走到示例和限制说明，Apache-2.0 与发行清单一致。本机 Git 身份与 GitHub CLI 活动账号均为 `dtzrttp`，GitHub 默认分支为 `main`。本轮已将当前主分支及 CI 编译器升级到 `moonc v1.0.0-rc1+3c0520448`，在 Windows 对 JS/native 的核心检查、测试、构建和 CI 扩展脚本完成验证；公开 Mooncakes `0.2.0` 仍是旧工具链下的发行版。MoonBit 主实现、测试、基准和生成样例的源码统计按现有分类重新核实。
+仓库结构清楚，README 可从安装走到示例和限制说明，Apache-2.0 与发行清单一致。本机 Git 身份与 GitHub CLI 活动账号均为 `dtzrttp`，GitHub 默认分支为 `main`。主分支和 CI 固定 `moonc v1.0.0-rc1+3c0520448`；兼容版本 `0.2.1` 已发布到 Mooncakes，公开注册表安装测试和 GitHub JS/native CI 均通过。MoonBit 主实现、测试、基准和生成样例的源码统计按现有分类重新核实。
 
 2026-11-24 的自查快照记录过 README 版本状态与源码统计问题；本轮将当前编译器要求、公开发行版的历史工具链、测试结果和准确源码口径同步到 README 与本报告。旧的 2026-11-22 验收文档仍作为当时快照保存在[历史记录](acceptance-2026-11-22.md)，不再充当当前状态说明。
+
+## 组委会验收标准对照
+
+| 条款 | 当前证据与结果 |
+| --- | --- |
+| 1. MoonBit 为主要实现语言，`moonc` 不低于 1.0.0-rc1 | 核心生成器、运行库、匹配器和 CLI 均为 MoonBit；CI 固定 `moonc v1.0.0-rc1+3c0520448`，本次本地复核也使用独立安装的同版工具链。 |
+| 2. GitHub 仓库公开，提交记录清晰 | [`dtzrttp/moon-mock`](https://github.com/dtzrttp/moon-mock) 为 public，默认分支 `main`；本机 GitHub 与 Mooncakes 活动账号、提交 author/committer 均核对为 `dtzrttp`。 |
+| 3. 源码结构清晰并实现核心功能 | 生成器、运行时、匹配器、CLI、示例及工具分层见下文；本地和 CI 的检查、测试、构建均成功。 |
+| 4. README 说明目标、安装、使用和示例 | README 的安装依赖与 CLI 命令已统一到公开版 `0.2.1`；含最小示例、生成/检查/批量命令和可运行场景。 |
+| 5. CI 覆盖检查、构建、测试 | `.github/workflows/ci.yml` 固定 RC1，并在 JS/native job 执行 `moon fmt --check`、`moon check --deny-warn`、`moon test --deny-warn`、`moon build --deny-warn` 和消费验证；发行源码 [Actions 46380537158](https://github.com/dtzrttp/moon-mock/actions/runs/46380537158) 两个 job 均成功。 |
+| 6. 至少一个可运行示例 | README 给出事务示例的 `moon run --target native ...` 和对应测试命令；`examples/` 中还有异步重试、订单补偿和缓存回源完整样例。 |
+| 7. 完整测试覆盖核心路径 | 固定 RC1 下 JS/native 各 211/211 项通过；另有 CLI、工作流、独立消费、ZIP 及公开注册表消费验证，细节见[测试记录](testing.md)。 |
+| 8. 发布至 mooncakes.io | `dtzrttp/moon-mock@0.2.1` 已公开发布并为最新版本；注册表元数据与 checksum 及双后端独立消费结果见[发行记录](release.md)和[安装证据](releases/0.2.1-install.json)。 |
+| 9. 使用 OSI 认可许可证并遵守来源许可 | 根目录 `LICENSE` 为 Apache-2.0；`NOTICE.md` 记录依赖、来源、参考项目和真实 SDK 样例的许可信息，发行包保留 LICENSE/NOTICE。 |
+
+以上是按现有证据进行的仓库本地自查，不代表组委会的最终验收决定。
 
 ## 仓库与发布状态
 
@@ -14,14 +30,14 @@
 | --- | --- |
 | 公开仓库 | [`dtzrttp/moon-mock`](https://github.com/dtzrttp/moon-mock)，GitHub 元数据标记为 public |
 | GitHub 默认分支 | `main`；由 GitHub 仓库元数据确认 |
-| 本轮 MoonBit 兼容修复 | `22b77bcb79a03383f3bbb795a75554a22d408b37` 已推送至 `main`；后续仅增加自查证据文档 |
-| 提交历史 | 本轮自查文档完成后共35条提交，均使用下列指定身份；时间和内容按提交顺序可查 |
+| 本轮 MoonBit 兼容修复 | `22b77bcb79a03383f3bbb795a75554a22d408b37` 已推送至 `main`；发行版本提交为 `d049513c4468255734c8e858154ed8967c1fd63b` |
+| 提交历史 | 本次发布前 `main` 有36条提交；本轮追加发布证据文档提交后共37条，均使用下列指定身份，时间和内容按提交顺序可查 |
 | 提交身份 | 当前仓库提交记录均使用 `dtzrttp <313799694+dtzrttp@users.noreply.github.com>` 作为 author 和 committer，未发现共同作者署名 |
-| 当前公开发行 | Mooncakes `dtzrttp/moon-mock@0.2.0`；Git 标签 [`v0.2.0`](https://github.com/dtzrttp/moon-mock/tree/v0.2.0) 指向[源码提交](https://github.com/dtzrttp/moon-mock/commit/378d0e10f2d1bcd19faa8321ca34cf779fda933d) |
+| 当前公开发行 | Mooncakes `dtzrttp/moon-mock@0.2.1`；Git 标签 [`v0.2.1`](https://github.com/dtzrttp/moon-mock/tree/v0.2.1) 指向[源码提交](https://github.com/dtzrttp/moon-mock/commit/d049513c4468255734c8e858154ed8967c1fd63b) |
 | 工具链 | `moon 0.1.20261126`，`moonc v1.0.0-rc1+3c0520448`；本地 `moon version --all` 实际输出 |
-| 已验证后端 | Windows 本地与 Ubuntu CI 的 JS/native 格式、检查、211 项测试和构建；Actions [运行 46378321250](https://github.com/dtzrttp/moon-mock/actions/runs/46378321250) 两个 job 成功 |
+| 已验证后端 | Windows 本地与 Ubuntu CI 的 JS/native 格式、检查、211 项测试和构建；发行源码 Actions [运行 46380537158](https://github.com/dtzrttp/moon-mock/actions/runs/46380537158) 两个 job 成功 |
 
-`0.2.0` 的注册表校验值、依赖树和独立安装消费记录见[发行记录](release.md)及[安装证据](releases/0.2.0-install.json)。发行包对应上述标签源码提交，使用 MoonBit `0.10.18` 工具链；本轮没有重发该版本。当前主分支固定 RC1，不能将两个版本的验证证据混为一谈。
+`0.2.1` 的注册表校验值、依赖树和独立安装消费记录见[发行记录](release.md)及[安装证据](releases/0.2.1-install.json)。该版本对应 `v0.2.1` 标签源码提交，使用 MoonBit RC1 依赖并通过固定 RC1 的 CI。历史版 `0.2.0` 使用 `0.10.18` 工具链，其证据仍单独保留，不能与当前版本混为一谈。
 
 ## 结构检查
 
@@ -36,11 +52,11 @@
 | `docs/` | 收录使用说明、版本决策、测试口径、发行记录、采用和基准证据 |
 | `.github/workflows/ci.yml` | 固定工具链，对 JS/native 检查格式、构建、测试、CLI 和独立消费流程 |
 
-根目录的 `moon.mod` 固定模块名 `dtzrttp/moon-mock`、版本 `0.2.0`、仓库地址和 `Apache-2.0`；依赖版本明确固定。仓库静态检查脚本还会检查文件布局、文档本地链接、缓存排除、提交身份、许可证字段和常见凭证模式。
+根目录的 `moon.mod` 固定模块名 `dtzrttp/moon-mock`、版本 `0.2.1`、仓库地址和 `Apache-2.0`；依赖版本明确固定。仓库静态检查脚本还会检查文件布局、文档本地链接、缓存排除、提交身份、许可证字段和常见凭证模式。
 
 ## README 与使用说明
 
-README 现说明公开 `0.2.0` 的旧工具链状态、当前主分支 RC1 要求和后端验证边界；并以表格说明源码规模和统计方法。README 已包含：
+README 现说明当前公开 `0.2.1` 发行版、历史 `0.2.0` 的旧工具链状态、主分支 RC1 要求和后端验证边界；安装与注册表复现命令已统一指向 `0.2.1`，并以表格说明源码规模和统计方法。README 已包含：
 
 - 安装 CLI 与运行库、最小 mock 预期示例，以及 `generate`、`inspect`、`batch` 的用法；
 - 数据库事务、异步 SDK 重试和 CI 生成文件检查三个完整场景，另有四组可运行业务示例；
@@ -81,9 +97,9 @@ README 现说明公开 `0.2.0` 的旧工具链状态、当前主分支 RC1 要�
 | `moon test --target js --deny-warn`；`moon test --target native --deny-warn` | 每目标 211/211 通过，0 失败 |
 | `moon build --target js --deny-warn`；`moon build --target native --deny-warn` | 两目标均成功 |
 | CI 扩展脚本 | CLI 每目标23条、工作流每目标29条、主分支消费1/1、兼容消费10/10、源码ZIP消费10/10 均通过 |
-| `node tools/repository-check.mjs` | 通过，检查147个已跟踪文件和64个本地文档链接 |
+| `node tools/repository-check.mjs` | 通过，检查148个已跟踪文件和69个本地文档链接 |
 
-本轮还实际执行了 CI 中的 CLI、工作流、两类独立消费方、基准构建和源码 ZIP 检查，结果见[测试记录](testing.md)。Windows native 编译上游 async C 文件时有 `EINVAL` 宏重定义提示，MoonBit `--deny-warn` 检查与测试无警告。当前 RC1 的远程 Actions [运行 46378321250](https://github.com/dtzrttp/moon-mock/actions/runs/46378321250) 在 Ubuntu 的 JS/native job 均成功。历史 `0.2.0` 公开安装证据只说明既有发行包，不代表新编译器。`moon info` 已复核接口文件，RC1 只将旧 `derive` 及类型限定写法规范化，公开接口语义未变；独立消费方测试也通过。
+本轮还实际执行了 CI 中的 CLI、工作流、两类独立消费方、基准构建和源码 ZIP 检查，结果见[测试记录](testing.md)。Windows native 编译上游 async C 文件时有 `EINVAL` 宏重定义提示，MoonBit `--deny-warn` 检查与测试无警告。发行源码的远程 Actions [运行 46380537158](https://github.com/dtzrttp/moon-mock/actions/runs/46380537158) 在 Ubuntu 的 JS/native job 均成功；公开 `0.2.1` 注册表消费方 JS/native 测试各10/10通过。`moon info` 已复核接口文件，RC1 只将旧 `derive` 及类型限定写法规范化，公开接口语义未变；独立消费方测试也通过。
 
 ## 范围与剩余事项
 
