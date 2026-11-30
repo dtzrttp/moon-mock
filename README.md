@@ -15,7 +15,7 @@ moon-mock 把 MoonBit trait 生成类型安全的测试替身。测试可指定�
 | `docs/` | 使用说明、测试口径、发行证据、基准、采用记录和自查报告 |
 | `.github/workflows/ci.yml` | 固定 MoonBit 工具链，对 JS/native 运行格式、检查、测试、构建及消费方流程 |
 
-当前公开发行版本为 Mooncakes `0.2.1`，源码标签为 [`v0.2.1`](https://github.com/dtzrttp/moon-mock/tree/v0.2.1)，使用 `moonc v1.0.0-rc1+3c0520448`。前一版 `0.2.0` 使用 MoonBit `0.10.18` 工具链，发行记录见[版本历史](docs/release.md)。当前主分支固定 RC1，本地与 GitHub Actions 的 JS/native 验证均已通过；发行源码对应的远程结果见[Actions运行记录](https://github.com/dtzrttp/moon-mock/actions/runs/46380537158)。macOS、Wasm/WASI 等其他平台或后端尚未单独验证。
+本文的安装命令对应 Mooncakes `0.2.2` 与源码标签 [`v0.2.2`](https://github.com/dtzrttp/moon-mock/tree/v0.2.2)。项目和 CI 使用 `moonc v1.0.0-rc1+3c0520448`，验证目标为 JS 和 native。macOS、Wasm/WASI 等其他平台或后端尚未单独验证。[发行记录](https://github.com/dtzrttp/moon-mock/blob/main/docs/release.md) · [GitHub Actions](https://github.com/dtzrttp/moon-mock/actions/workflows/ci.yml)
 
 ## 快速运行
 
@@ -33,8 +33,8 @@ moon test --target js --deny-warn
 从 Mooncakes 安装固定版本的 native CLI 到指定目录，并在使用方添加运行库依赖。
 
 ```sh
-moon install dtzrttp/moon-mock/cmd/moon-mock@0.2.1 --bin ./.bin
-moon add dtzrttp/moon-mock@0.2.1
+moon install dtzrttp/moon-mock/cmd/moon-mock@0.2.2 --bin ./.bin
+moon add dtzrttp/moon-mock@0.2.2
 ```
 
 执行时，Linux/macOS 使用 `./.bin/moon-mock`，Windows 使用 `.\.bin\moon-mock.exe`。命令行生成器需要平台 C 工具链，生成结果及运行库已验证 JS 和 native。也可以按照下文的工作区方式使用本地源码。
@@ -44,7 +44,7 @@ moon add dtzrttp/moon-mock@0.2.1
 moon test --target js --deny-warn
 ```
 
-其中 `traits.mbt` 和 `Repository` 替换为自己的源码文件及 trait 名称，白盒测试导入见下一节。在本仓库执行 `node tools/registry-smoke.mjs 0.2.1` 可以从公开注册表下载、安装 CLI，并在全新模块生成三份 mock 后运行双后端测试。
+其中 `traits.mbt` 和 `Repository` 替换为自己的源码文件及 trait 名称，白盒测试导入见下一节。在本仓库执行 `node tools/registry-smoke.mjs 0.2.2` 可以从公开注册表下载、安装 CLI，并在全新模块生成三份 mock 后运行双后端测试。
 
 在本仓库生成事务示例的 mock，在相同包的白盒测试中使用：
 
@@ -65,7 +65,7 @@ import {
 } for "wbtest"
 ```
 
-本地接入时，把消费方和本仓库放在同一个 `moon.work` 的 `members` 中，再在消费方的 `moon.mod` 中写 `import { "dtzrttp/moon-mock@0.2.1" }`。独立消费方测试复现了该配置。生成器使用官方解析器，运行库本身无需导入解析器。 [MoonBit 工作区说明](https://docs.moonbitlang.com/en/latest/toolchain/moon/workspace.html)
+本地接入时，把消费方和本仓库放在同一个 `moon.work` 的 `members` 中，再在消费方的 `moon.mod` 中写 `import { "dtzrttp/moon-mock@0.2.2" }`。生成器使用官方解析器，运行库本身无需导入解析器。[MoonBit 工作区说明](https://docs.moonbitlang.com/en/latest/toolchain/moon/workspace.html)
 
 下面的测试使用示例包的 `Transaction` trait。写入失败后，测试会确认业务代码回滚且没有提交。
 
@@ -140,7 +140,7 @@ mock.expect_lookup(@mock_runtime.equal_to(42), "book", count=@mock_runtime.CallC
 
 ## 0.2.0 新增功能
 
-以下功能构成 `0.2.0` 相对 `0.1.0` 的新增内容。`0.1.0` 的发行包保持不变；使用这些新 API 时，请安装当前兼容版本 `0.2.1` 或更高版本。历史发行证据与版本校验记录见[发行记录](docs/release.md)。
+以下功能首次随 `0.2.0` 发布，使用 MoonBit RC1 时请按上文安装 `0.2.2`。
 
 - `matchers` 包新增字符串前后缀/子串、Unicode 码点长度、整数区间、Option/Result、二元组投影、数组逐项与无序一一匹配器。无序匹配最多处理128项；数组构造会复制匹配器列表。
 - `Controller::with_history` 开启有界循环调用历史；未启用时不记录。历史只保留方法名、成功/拒绝、错误码及期望序号，不保存参数、返回值或错误详情。容量范围为1至65536，可清理、导出 JSON，并可通过同步/异步作用域辅助函数自动核对未满足的调用。
@@ -171,7 +171,7 @@ moon-mock batch mocks.json --check
 
 截至 2026-11-30，当前主分支和 CI 固定使用 `moonc v1.0.0-rc1+3c0520448`，本地 Windows 已对 JS/native 执行格式检查、静态检查、全量测试、构建及 CI 中的 CLI、工作流、消费方和发行 ZIP 检查；GitHub Actions 的 JS/native job 也已通过。最新执行记录和复现命令见[测试口径与边界](docs/testing.md)，逐项仓库检查见[验收自查](docs/acceptance.md)。
 
-`0.2.1` 已发布到公开 Mooncakes 注册表。发行源码提交、SHA-256、依赖解析和从公开注册表安装后的独立消费结果见[发行记录](docs/release.md)及[原始安装证据](docs/releases/0.2.1-install.json)。历史版 `0.2.0` 和 `0.1.0` 的数据保留在发行记录和带日期的文档中，不代表当前版本结果。
+各版本的发行源码提交、SHA-256、依赖解析和公开注册表安装结果汇总在 GitHub 的[发行记录](https://github.com/dtzrttp/moon-mock/blob/main/docs/release.md)。
 
 ### MoonBit 源码规模
 

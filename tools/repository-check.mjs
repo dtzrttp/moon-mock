@@ -10,6 +10,20 @@ const files = git(['ls-files', '-z']).split('\0').filter(Boolean);
 const manifest = readFileSync(resolve(root, 'moon.mod'), 'utf8');
 assert(/^name\s*=\s*"dtzrttp\/moon-mock"\s*$/m.test(manifest), '模块名称应为本项目命名空间');
 assert(/^license\s*=\s*"Apache-2.0"\s*$/m.test(manifest), '发行清单应声明实际许可证');
+const version = manifest.match(/^version\s*=\s*"([^"]+)"\s*$/m)?.[1];
+assert(version, '发行清单应声明版本');
+const readme = readFileSync(resolve(root, 'README.md'), 'utf8');
+for (const command of [
+  'moon install dtzrttp/moon-mock/cmd/moon-mock@',
+  'moon add dtzrttp/moon-mock@',
+]) {
+  const examples = readme.split(/\r?\n/).filter(line => line.startsWith(command));
+  assert(examples.length > 0, 'README 缺少安装命令 ' + command);
+  for (const example of examples) {
+    assert.equal(example.slice(command.length).split(/\s+/, 1)[0], version,
+      'README 安装命令的版本应与 moon.mod 一致');
+  }
+}
 for (const required of ['README.md', 'LICENSE', 'NOTICE.md', '.github/workflows/ci.yml']) {
   assert(files.includes(required), '缺少必要仓库文件 ' + required);
 }
