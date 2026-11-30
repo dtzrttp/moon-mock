@@ -3,13 +3,14 @@
 /// `ordinal` 以控制器为单位从 1 开始，在 Int64 上界饱和。
 /// `outcome` 为 `selected` 或 `rejected`。拒绝使用调用错误码，选中时
 /// `expectation_index` 指向控制器 `snapshot()` 中从 0 开始的登记位置。
+#derive(Debug)
 pub struct CallEvent {
   ordinal : Int64
   method_name : String
   outcome : String
   failure_code : String?
   expectation_index : Int32?
-} derive(Debug)
+}
 
 ///|
 pub extend CallEvent with Debug::{to_repr}
@@ -75,9 +76,10 @@ pub fn Controller::with_history(
 
 ///|
 /// 自动核对作用域收到无效历史容量。
+#derive(Debug)
 pub suberror HistoryConfigError {
   InvalidHistoryCapacity(String)
-} derive(Debug)
+}
 
 ///|
 pub extend HistoryConfigError with Debug::{to_repr}

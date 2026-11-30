@@ -94,7 +94,20 @@ test "辅助文件数量和JSON嵌套有独立资源限制" {
   for _ in 0..<33 {
     nested = "[" + nested + "]"
   }
-  reject_manifest(nested, "JSON")
+  reject_manifest(nested, "最多32层")
+}
+
+///|
+test "JSON字符串中的括号不计入清单嵌套深度" {
+  let mut brackets = ""
+  for _ in 0..<40 {
+    brackets = brackets + "[]{}"
+  }
+  let manifest = "{\"schema_version\":1,\"jobs\":[{\"source\":\"" +
+    brackets +
+    "\",\"trait\":\"Store\",\"output\":\"store_wbtest.mbt\"}]}"
+  let jobs = parse_manifest(manifest)
+  assert_eq(jobs.length(), 1)
 }
 
 ///|

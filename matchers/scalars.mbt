@@ -3,7 +3,7 @@
 pub fn starts_with(prefix : String) -> @runtime.Matcher[String] {
   @runtime.Matcher::custom(
     "以 \{@debug.to_string(prefix)} 开头",
-    value => value.has_prefix(prefix.view()),
+    value => value.has_prefix(prefix.exact_view()),
     describe_actual=@debug.to_string,
   )
 }
@@ -13,7 +13,7 @@ pub fn starts_with(prefix : String) -> @runtime.Matcher[String] {
 pub fn ends_with(suffix : String) -> @runtime.Matcher[String] {
   @runtime.Matcher::custom(
     "以 \{@debug.to_string(suffix)} 结尾",
-    value => value.has_suffix(suffix.view()),
+    value => value.has_suffix(suffix.exact_view()),
     describe_actual=@debug.to_string,
   )
 }
@@ -23,7 +23,7 @@ pub fn ends_with(suffix : String) -> @runtime.Matcher[String] {
 pub fn contains_text(text : String) -> @runtime.Matcher[String] {
   @runtime.Matcher::custom(
     "包含子串 \{@debug.to_string(text)}",
-    value => value.contains(text.view()),
+    value => value.contains(text.exact_view()),
     describe_actual=@debug.to_string,
   )
 }

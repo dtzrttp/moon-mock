@@ -1,5 +1,6 @@
 ///|
 /// 一条预期的不可变计数快照。顺序与预期登记顺序一致。
+#derive(Debug, ToJson)
 pub struct ExpectationStatus {
   method_name : String
   matcher : String
@@ -7,7 +8,7 @@ pub struct ExpectationStatus {
   maximum : Int32?
   seen : Int32
   satisfied : Bool
-} derive(Debug, ToJson)
+}
 
 ///|
 pub extend ExpectationStatus with Debug::{to_repr}

@@ -3,6 +3,7 @@ package "dtzrttp/moon-mock/runtime"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -23,14 +24,16 @@ pub fn[T] with_mock_history(Int32, (Controller) -> T raise) -> T raise
 pub async fn[T] with_mock_history_async(Int32, async (Controller) -> T) -> T
 
 // Errors
+#derive(@debug.Debug)
 pub suberror HistoryConfigError {
   InvalidHistoryCapacity(String)
-} derive(@debug.Debug)
+}
 pub fn HistoryConfigError::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub suberror VerificationError {
   VerificationFailed(String)
-} derive(@debug.Debug)
+}
 pub fn VerificationError::to_repr(Self) -> @debug.Repr
 
 // Types and methods
@@ -43,16 +46,17 @@ pub fn CallCount::exact(Int32) -> Self
 pub fn CallCount::try_at_least(Int32) -> Result[Self, CallFailure]
 pub fn CallCount::try_between(Int32, Int32) -> Result[Self, CallFailure]
 
+#derive(@debug.Debug)
 pub struct CallEvent {
   ordinal : Int64
   method_name : String
   outcome : String
   failure_code : String?
   expectation_index : Int32?
-} derive(@debug.Debug)
-pub fn CallEvent::to_json(Self) -> Json
+}
+pub fn CallEvent::to_json(Self) -> @json.Json
 pub fn CallEvent::to_repr(Self) -> @debug.Repr
-pub impl ToJson for CallEvent
+pub impl @json.ToJson for CallEvent
 
 pub struct CallFailure {
   code : String
@@ -73,14 +77,15 @@ pub struct Controller {
 pub fn Controller::clear_history(Self) -> Unit
 pub fn Controller::history(Self) -> Array[CallEvent]
 pub fn Controller::history_dropped(Self) -> Int64
-pub fn Controller::history_report(Self) -> Json
+pub fn Controller::history_report(Self) -> @json.Json
 pub fn Controller::missing_calls(Self) -> Array[String]
 pub fn Controller::new() -> Self
-pub fn Controller::report(Self) -> Json
+pub fn Controller::report(Self) -> @json.Json
 pub fn Controller::snapshot(Self) -> Array[ExpectationStatus]
 pub fn Controller::verify(Self) -> Unit raise VerificationError
 pub fn Controller::with_history(Int32) -> Result[Self, CallFailure]
 
+#derive(@debug.Debug, @json.ToJson)
 pub struct ExpectationStatus {
   method_name : String
   matcher : String
@@ -88,8 +93,8 @@ pub struct ExpectationStatus {
   maximum : Int32?
   seen : Int32
   satisfied : Bool
-} derive(ToJson, @debug.Debug)
-pub fn ExpectationStatus::to_json(Self) -> Json
+}
+pub fn ExpectationStatus::to_json(Self) -> @json.Json
 pub fn ExpectationStatus::to_repr(Self) -> @debug.Repr
 
 pub struct Matcher[A] {

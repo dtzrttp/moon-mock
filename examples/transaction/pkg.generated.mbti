@@ -9,9 +9,10 @@ import {
 pub fn[T : Transaction] transfer(T, String, Int32) -> Unit raise DatabaseError
 
 // Errors
+#derive(@debug.Debug)
 pub suberror DatabaseError {
   WriteFailed
-} derive(@debug.Debug)
+}
 pub fn DatabaseError::to_repr(Self) -> @debug.Repr
 
 // Types and methods

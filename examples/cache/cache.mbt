@@ -1,11 +1,12 @@
 ///|
+#derive(Debug)
 pub suberror CacheError {
   InvalidConfig(String)
   ReadUnavailable
   WriteUnavailable
   OriginUnavailable
   PayloadTooLarge
-} derive(Debug)
+}
 
 ///|
 pub extend CacheError with Debug::{to_repr}

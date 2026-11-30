@@ -9,9 +9,10 @@ import {
 pub async fn[T : Transport] fetch_with_retry(T, String) -> String raise TransportError
 
 // Errors
+#derive(@debug.Debug)
 pub suberror TransportError {
   Temporary
-} derive(@debug.Debug)
+}
 pub fn TransportError::to_repr(Self) -> @debug.Repr
 
 // Types and methods

@@ -9,13 +9,14 @@ import {
 pub async fn[C : CacheStore, O : Origin] load(C, O, String, CachePolicy) -> LoadedValue raise CacheError
 
 // Errors
+#derive(@debug.Debug)
 pub suberror CacheError {
   InvalidConfig(String)
   ReadUnavailable
   WriteUnavailable
   OriginUnavailable
   PayloadTooLarge
-} derive(@debug.Debug)
+}
 pub fn CacheError::to_repr(Self) -> @debug.Repr
 
 // Types and methods

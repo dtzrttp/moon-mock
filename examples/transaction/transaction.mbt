@@ -1,7 +1,8 @@
 ///|
+#derive(Debug)
 pub suberror DatabaseError {
   WriteFailed
-} derive(Debug)
+}
 
 ///|
 pub extend DatabaseError with Debug::{to_repr}

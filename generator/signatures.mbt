@@ -190,7 +190,7 @@ fn collect_signature(
     if index == 0 {
       guard positional_type(param)
         is Some(
-          Name(constr_id={ id: Ident(name="Self"), .. }, tys=@list.Empty, ..)
+          Name(constr_id={ id: Ident(name="Self"), .. }, tys=@list.Empty, ..),
         ) else {
         unsupported(file, param.loc(), "首个参数必须是 Self")
         continue

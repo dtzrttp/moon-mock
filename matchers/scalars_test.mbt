@@ -73,8 +73,8 @@ test "非法文本长度区间给出稳定的错误码和中文说明" {
     }
     assert_eq(error.code, "invalid_range")
     assert_true(error.message.contains("文本长度"))
-    assert_true(error.message.contains(bounds.0.to_string().view()))
-    assert_true(error.message.contains(bounds.1.to_string().view()))
+    assert_true(error.message.contains(bounds.0.to_string().exact_view()))
+    assert_true(error.message.contains(bounds.1.to_string().exact_view()))
   }
 }
 

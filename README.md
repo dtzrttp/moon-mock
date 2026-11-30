@@ -15,11 +15,11 @@ moon-mock 把 MoonBit trait 生成类型安全的测试替身。测试可指定�
 | `docs/` | 使用说明、测试口径、发行证据、基准、采用记录和自查报告 |
 | `.github/workflows/ci.yml` | 固定 MoonBit 工具链，对 JS/native 运行格式、检查、测试、构建及消费方流程 |
 
-当前发布版本为 Mooncakes `0.2.0`，Git 标签为 [`v0.2.0`](https://github.com/dtzrttp/moon-mock/tree/v0.2.0)，对应源码提交 [`378d0e10f2d1bcd19faa8321ca34cf779fda933d`](https://github.com/dtzrttp/moon-mock/commit/378d0e10f2d1bcd19faa8321ca34cf779fda933d)。主分支还包含该版本之后的文档和验证记录；发行包与主分支不可混为一谈。已验证的 MoonBit 编译器为 `moonc v0.10.18+6c83a7f62`；JS 和 native 均有本地验证及 CI 覆盖。macOS、Wasm/WASI 等其他平台或后端尚未单独验证。
+当前公开发行版本为 Mooncakes `0.2.0`，Git 标签为 [`v0.2.0`](https://github.com/dtzrttp/moon-mock/tree/v0.2.0)，对应源码提交 [`378d0e10f2d1bcd19faa8321ca34cf779fda933d`](https://github.com/dtzrttp/moon-mock/commit/378d0e10f2d1bcd19faa8321ca34cf779fda933d)，该发行版使用 MoonBit `0.10.18` 工具链。当前主分支固定 `moonc v1.0.0-rc1+3c0520448`，已完成本地双后端验证，CI 工作流也已更新为该版本；发行版与主分支的工具链状态分别记录。macOS、Wasm/WASI 等其他平台或后端尚未单独验证。
 
 ## 快速运行
 
-准备与本项目验证一致的 MoonBit 工具链（`moonc v0.10.18+6c83a7f62`）。运行 JS 目标需要 Node.js，运行 native 目标需要平台的 C 工具链。 [MoonBit 安装说明](https://www.moonbitlang.com/download)
+准备 MoonBit `1.0.0-rc1` 或更高版本的工具链（本仓库当前固定为 `moonc v1.0.0-rc1+3c0520448`）。运行 JS 目标需要 Node.js，运行 native 目标需要平台的 C 工具链。[MoonBit 安装说明](https://www.moonbitlang.com/download)
 
 ```sh
 git clone https://github.com/dtzrttp/moon-mock.git
@@ -169,22 +169,22 @@ moon-mock batch mocks.json --check
 
 ### 当前验证
 
-截至 2026-11-24，固定工具链 `moonc v0.10.18+6c83a7f62` 在 Windows 本地与 Ubuntu CI 覆盖 JS/native。CI 对每个目标执行 `moon fmt --check`、`moon check --deny-warn`、`moon test --deny-warn`、`moon build --deny-warn`、CLI 与批量工作流、独立消费方和发行 ZIP 检查。最近一次完整本地结果及复现命令见[测试口径与边界](docs/testing.md)，当前仓库的逐项检查见[验收自查](docs/acceptance.md)。
+截至 2026-11-30，当前主分支和 CI 固定使用 `moonc v1.0.0-rc1+3c0520448`，本地 Windows 已对 JS/native 执行格式检查、静态检查、全量测试、构建及 CI 中的 CLI、工作流、消费方和发行 ZIP 检查。CI 对两个目标运行同一组检查。最新执行记录和复现命令见[测试口径与边界](docs/testing.md)，逐项仓库检查见[验收自查](docs/acceptance.md)。公开 `0.2.0` 发行包仍对应其原始 `0.10.18` 编译器验证；不要将其描述成已用 RC1 重建。
 
 `0.2.0` 已发布到公开 Mooncakes 注册表。发行源码提交、SHA-256、依赖解析和从公开注册表安装后的独立消费结果见[发行记录](docs/release.md)及[原始安装证据](docs/releases/0.2.0-install.json)。历史版 `0.1.0` 的数据保留在发行记录和带日期的文档中，不代表当前版本结果。
 
 ### MoonBit 源码规模
 
-截至 2026-11-24，Git 跟踪的 `.mbt` 文件共 84 个、9,248 行（含空行和注释）。分类按生成文件头、路径和文件名后缀互斥统计：
+截至 2026-11-30，Git 跟踪的 `.mbt` 文件共 84 个、9,305 行（含空行和注释）。分类按生成文件头、路径和文件名后缀互斥统计：
 
 | 类别 | 文件数 | 行数 | 口径 |
 | --- | ---: | ---: | --- |
-| 实现与应用示例 | 28 | 3,356 | 生成器、运行库、匹配器、CLI 和手写业务示例 |
-| 测试 | 38 | 4,646 | `*_test.mbt` 和 `*_wbtest.mbt`，排除下方生成 mock |
+| 实现与应用示例 | 28 | 3,400 | 生成器、运行库、匹配器、CLI 和手写业务示例 |
+| 测试 | 38 | 4,659 | `*_test.mbt` 和 `*_wbtest.mbt`，排除下方生成 mock |
 | 基准 | 5 | 245 | `*_bench_test.mbt` |
 | 解析器输入夹具 | 5 | 165 | `tools/fixtures/` 中不属于测试后缀的输入源码 |
 | 生成 mock 示例 | 8 | 836 | 文件首行带 `由 moon-mock 生成` 标记；单独列出，不计入手写实现 |
-| **合计** | **84** | **9,248** | Git 跟踪 `.mbt`；统计包含注释和空行 |
+| **合计** | **84** | **9,305** | Git 跟踪 `.mbt`；统计包含注释和空行 |
 
 复现口径：逐个读取 `git ls-files '*.mbt'` 返回的文件，按 LF 换行计数；非换行结尾的最后一行也计入。统计不包括 `.mbti`、Markdown、JavaScript 工具、未跟踪文件或构建产物。源码行数用于描述仓库规模，不是质量或覆盖率指标。
 

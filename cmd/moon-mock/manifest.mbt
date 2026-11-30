@@ -46,14 +46,42 @@ fn manifest_string(value : Json?, path : String) -> String raise UsageError {
 }
 
 ///|
+/// 保持清单比标准库默认深度更严格的32层上限；忽略JSON字符串中的括号。
+fn check_manifest_nesting(source : String) -> Unit raise UsageError {
+  let mut depth = 0
+  let mut in_string = false
+  let mut escaped = false
+  for char in source {
+    if in_string {
+      if escaped {
+        escaped = false
+      } else if char == '\\' {
+        escaped = true
+      } else if char == '"' {
+        in_string = false
+      }
+    } else if char == '"' {
+      in_string = true
+    } else if char == '[' || char == '{' {
+      depth += 1
+      if depth > 32 {
+        manifest_error("/", "JSON容器嵌套最多32层")
+      }
+    } else if (char == ']' || char == '}') && depth > 0 {
+      depth -= 1
+    }
+  }
+}
+
+///|
 /// 解析受控清单；重复JSON字段、未知字段均拒绝，防止配置拼写错误被忽略。
 fn parse_manifest(source : String) -> Array[ManifestJob] raise UsageError {
   if source.length() > 1048576 {
     manifest_error("/", "清单文本最多1048576个UTF-16编码单位")
   }
+  check_manifest_nesting(source)
   let json = @json.parse(
     source[:],
-    max_nesting_depth=32,
     reject_duplicate_keys=true,
     preserve_number_repr=true,
   ) catch {

@@ -1,7 +1,8 @@
 ///|
+#derive(Debug)
 pub suberror TransportError {
   Temporary
-} derive(Debug)
+}
 
 ///|
 pub extend TransportError with Debug::{to_repr}

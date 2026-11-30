@@ -1,5 +1,6 @@
 ///|
 /// 完全离线的业务示例。金额为整数最小货币单位；不实现真实支付或幂等存储。
+#derive(Debug)
 pub suberror CheckoutError {
   InvalidRequest(String)
   NoStock
@@ -7,7 +8,7 @@ pub suberror CheckoutError {
   StoreUnavailable
   CleanupUnavailable
   NotificationUnavailable
-} derive(Debug)
+}
 
 ///|
 pub extend CheckoutError with Debug::{to_repr}
@@ -21,6 +22,7 @@ pub(all) struct OrderRequest {
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct PlacedOrder {
   key : String
   sku : String
@@ -28,7 +30,7 @@ pub(all) struct PlacedOrder {
   amount : Int32
   reservation : String
   receipt : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend PlacedOrder with Eq::{equal, not_equal}

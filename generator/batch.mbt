@@ -4,13 +4,14 @@ pub const MAX_BATCH_REQUESTS : Int32 = 256
 
 ///|
 /// 一个独立的生成请求。辅助源码按（文件名，源码）传入。
+#derive(Debug)
 pub(all) struct BatchRequest {
   source : String
   trait_name : String
   filename : String
   mock_name : String?
   additional_sources : Array[(String, String)]
-} derive(Debug)
+}
 
 ///|
 pub extend BatchRequest with Debug::{to_repr}
@@ -18,13 +19,14 @@ pub extend BatchRequest with Debug::{to_repr}
 ///|
 /// 一项批量生成的结果。序号从 0 开始。
 /// 成功时 generated 有值，失败时 error 保留文本诊断。
+#derive(ToJson, Debug)
 pub(all) struct BatchResult {
   index : Int32
   trait_name : String
   filename : String
   generated : String?
   error : String?
-} derive(ToJson, Debug)
+}
 
 ///|
 pub extend BatchResult with Debug::{to_repr}
@@ -36,11 +38,12 @@ pub extend BatchResult with ToJson::{to_json}
 const MAX_CACHED_SOURCE_SETS : Int32 = 16
 
 ///|
+#derive(Eq, Hash)
 priv struct BatchSourceKey {
   filename : String
   source : String
   additional_sources : Array[(String, String)]
-} derive(Eq, Hash)
+}
 
 ///|
 /// 检查批次大小和输出类型名冲突。此操作只读取请求的元数据。

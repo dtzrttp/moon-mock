@@ -1,6 +1,7 @@
 ///|
 /// 源文件中一条 trait 方法声明的信息。
 /// 位置为声明起始处，行和列从 1 开始。
+#derive(ToJson, Debug)
 pub struct MethodInfo {
   name : String
   line : Int32
@@ -10,7 +11,7 @@ pub struct MethodInfo {
   has_default : Bool
   /// 语法中声明的参数数目，包含 Self 接收者。
   parameter_count : Int32
-} derive(ToJson, Debug)
+}
 
 ///|
 pub extend MethodInfo with Debug::{to_repr}
@@ -21,6 +22,7 @@ pub extend MethodInfo with ToJson::{to_json}
 ///|
 /// 源文件中一条 trait 声明的信息。
 /// 父 trait 和直接声明的方法均保持源码顺序，位置为声明起始处。
+#derive(ToJson, Debug)
 pub struct TraitInfo {
   name : String
   file : String
@@ -28,7 +30,7 @@ pub struct TraitInfo {
   column : Int32
   parents : Array[String]
   methods : Array[MethodInfo]
-} derive(ToJson, Debug)
+}
 
 ///|
 pub extend TraitInfo with Debug::{to_repr}

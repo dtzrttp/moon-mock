@@ -57,3 +57,25 @@ JS 与 native 均覆盖协作式异步执行。操作系统多线程共享 mock 
 同步 `moonbitlang/x/fs@0.5.1` 没有文件大小元数据或有界流式读取 API；CLI 在读入后检查4MiB上限，不能防止超大不可信文件在读取阶段造成峰值内存消耗。批次多文件写入也不是事务，部分状态由 JSON 报告暴露。
 
 真实项目接入固定了源码版本，验证的是使用方业务调用和生成的替身是否互相兼容。外部接口的长期网络服务可用性不属于这组离线测试的验收条件。
+
+## 2026-11-30：MoonBit 1.0 RC1 工具链复核
+
+本轮将独立安装的官方工具链固定为 `moon 0.1.20261126` / `moonc v1.0.0-rc1+3c0520448`，没有覆盖原全局工具链。更新至官方 `moonbitlang/parser@0.4.9`、`moonbitlang/lexer@0.4.5`，以兼容 RC1 的语法树与传递依赖。
+
+| 实际命令 | 结果 |
+| --- | --- |
+| `moon version --all` | 报告 Moon `0.1.20261126`、编译器 `v1.0.0-rc1+3c0520448` |
+| `moon update` | 成功，依赖索引与符号更新完成 |
+| `moon fmt --check` | 成功 |
+| `moon check --target js --deny-warn`；`moon check --target native --deny-warn` | 两个命令均成功，无 MoonBit 警告 |
+| `moon test --target js --deny-warn`；`moon test --target native --deny-warn` | 每个目标 211/211 通过，0 失败 |
+| `moon build --target js --deny-warn`；`moon build --target native --deny-warn` | 两个命令均成功 |
+| `node tools/repository-check.mjs` | 检查 147 个跟踪文件及 63 个本地文档链接，通过 |
+| `node tools/cli-smoke.mjs js` / `native` | 每个目标 23 条命令通过 |
+| `node tools/workflow-smoke.mjs js` / `native` | 每个目标 29 条命令通过 |
+| `node tools/main-consumer-smoke.mjs js` / `native` | 每个目标 1/1 通过 |
+| `node tools/consumer-smoke.mjs js` / `native` | 每个目标 10/10 通过 |
+| `moon bench runtime generator --target js --release --deny-warn --build-only`；相同命令使用 `--target native` | 两后端基准构建成功；native 编译上游 async C 文件有 `EINVAL` 宏重定义警告 |
+| `node tools/package-smoke.mjs js` / `native` | 每个目标从源码 ZIP 解压后构建与消费 10/10 通过 |
+
+首次独立 JS 消费方运行在下载既有依赖时遇到 TLS 连接提前关闭；不改源码重试后通过，随后 JS/native 消费方及打包测试均通过。Windows native 编译上游 async C 代码仍输出原有 `EINVAL` 宏重定义提示；MoonBit `--deny-warn` 检查和测试均无警告。公开 Mooncakes `0.2.0` 未重发，仍是先前 `0.10.18` 工具链下的发行证据。

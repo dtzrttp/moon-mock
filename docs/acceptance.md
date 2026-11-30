@@ -1,12 +1,12 @@
 # 仓库结构与开源项目自查
 
-复核日期：2026-11-24（北京时间）。本报告依据 [osc2026-guide 自查技能](https://github.com/Milky2018/osc2026-guide)复核项目结构、README、许可证、提交身份与历史、远程默认分支、MoonBit 源码规模和可复现验证。该技能面向 OSC 2026 与八月黑客松；本报告只采用用户指定的通用仓库检查维度，不把它当作本项目十一月赛事的官方规则，也不代表组委会验收结论。
+复核日期：2026-11-30（北京时间）。本报告依据 [osc2026-guide 自查技能](https://github.com/Milky2018/osc2026-guide)复核项目结构、README、许可证、提交身份与历史、远程默认分支、MoonBit 源码规模和可复现验证。该技能面向 OSC 2026 与八月黑客松；本报告只采用用户指定的通用仓库检查维度，不把它当作本项目十一月赛事的官方规则，也不代表组委会验收结论。
 
 ## 结论
 
-仓库结构清楚，README 可从安装走到示例和限制说明，Apache-2.0 与发行清单一致，32 条既有提交全部使用指定账号 `dtzrttp`，GitHub 默认分支为 `main`，且本地基线与远程分支同步。当前 MoonBit 主实现、测试、基准和生成样例的源码统计已重新核实。
+仓库结构清楚，README 可从安装走到示例和限制说明，Apache-2.0 与发行清单一致。本机 Git 身份与 GitHub CLI 活动账号均为 `dtzrttp`，GitHub 默认分支为 `main`。本轮已将当前主分支及 CI 编译器升级到 `moonc v1.0.0-rc1+3c0520448`，在 Windows 对 JS/native 的核心检查、测试、构建和 CI 扩展脚本完成验证；公开 Mooncakes `0.2.0` 仍是旧工具链下的发行版。MoonBit 主实现、测试、基准和生成样例的源码统计按现有分类重新核实。
 
-本轮自查修正了两项文档问题：README 缺少明确的项目结构及版本状态说明；源码统计把生成 mock 混入测试，并错误拆分非生成代码类别。旧的 2026-11-22 验收文档仍作为当时快照保存在[历史记录](acceptance-2026-11-22.md)，不再充当当前状态说明。
+2026-11-24 的自查快照记录过 README 版本状态与源码统计问题；本轮将当前编译器要求、公开发行版的历史工具链、测试结果和准确源码口径同步到 README 与本报告。旧的 2026-11-22 验收文档仍作为当时快照保存在[历史记录](acceptance-2026-11-22.md)，不再充当当前状态说明。
 
 ## 仓库与发布状态
 
@@ -14,13 +14,13 @@
 | --- | --- |
 | 公开仓库 | [`dtzrttp/moon-mock`](https://github.com/dtzrttp/moon-mock)，GitHub 元数据标记为 public |
 | GitHub 默认分支 | `main`；由 GitHub 仓库元数据确认 |
-| 本地基线 | `e501e113969e0725771d42c30b1ba43381cff2fc`；本轮开始检查时 `main` 与 `origin/main` 相同 |
-| 历史提交 | 基线包含32条提交，时间从2026-11-16至2026-11-24；每条提交的 author 和 committer 均为 `dtzrttp <313799694+dtzrttp@users.noreply.github.com>`，未发现共同作者署名 |
+| 本轮修改前基线 | `aab91f7c3debc662ffa9a0ab28e6d9e8c5a65728`；开始时 `main` 与 `origin/main` 相同，已有33条提交 |
+| 历史提交 | 本轮开始前33条提交的 author 和 committer 均为 `dtzrttp <313799694+dtzrttp@users.noreply.github.com>`，未发现共同作者署名；提交后记录将在远程复核时更新 |
 | 当前公开发行 | Mooncakes `dtzrttp/moon-mock@0.2.0`；Git 标签 [`v0.2.0`](https://github.com/dtzrttp/moon-mock/tree/v0.2.0) 指向[源码提交](https://github.com/dtzrttp/moon-mock/commit/378d0e10f2d1bcd19faa8321ca34cf779fda933d) |
-| 工具链 | `moon 0.1.20261028`，`moonc v0.10.18+6c83a7f62`；版本由本机实际执行 `moon version --all` 得到 |
-| 已验证后端 | JS、Windows native 与 Ubuntu CI 的 JS/native；macOS、Wasm/WASI 等未单独验证 |
+| 工具链 | `moon 0.1.20261126`，`moonc v1.0.0-rc1+3c0520448`；本地 `moon version --all` 实际输出 |
+| 已验证后端 | Windows 本地 JS/native 的格式、检查、211 项测试和构建；本次版本的 Ubuntu CI 需以推送后的 Actions 运行结果为准 |
 
-`0.2.0` 的注册表校验值、依赖树和独立安装消费记录见[发行记录](release.md)及[安装证据](releases/0.2.0-install.json)。发行包对应上述标签源码提交；主分支后续文档变化不改变已发布包内容。
+`0.2.0` 的注册表校验值、依赖树和独立安装消费记录见[发行记录](release.md)及[安装证据](releases/0.2.0-install.json)。发行包对应上述标签源码提交，使用 MoonBit `0.10.18` 工具链；本轮没有重发该版本。当前主分支固定 RC1，不能将两个版本的验证证据混为一谈。
 
 ## 结构检查
 
@@ -39,7 +39,7 @@
 
 ## README 与使用说明
 
-本轮在 README 加入模块结构、0.2.0 发布状态、发行源码 SHA 和后端验证边界；补充可直接到达 LICENSE 与 NOTICE 的链接，并以表格说明源码规模和统计方法。README 已包含：
+README 现说明公开 `0.2.0` 的旧工具链状态、当前主分支 RC1 要求和后端验证边界；并以表格说明源码规模和统计方法。README 已包含：
 
 - 安装 CLI 与运行库、最小 mock 预期示例，以及 `generate`、`inspect`、`batch` 的用法；
 - 数据库事务、异步 SDK 重试和 CI 生成文件检查三个完整场景，另有四组可运行业务示例；
@@ -55,36 +55,34 @@
 
 ## MoonBit 源码规模
 
-以下数字以本轮开始检查时的 Git 基线为准。统计输入为 `git ls-files '*.mbt'`，只计 Git 跟踪文件；逐文件按 LF 换行计数，末行若无换行符仍计一行。空行和注释均计入。分类互斥：先按首行生成标记识别生成 mock，再识别夹具、基准、测试，其余列为实现与应用示例。
+以下数字以本轮修改后的 Git 跟踪源码为准。统计输入为 `git ls-files '*.mbt'`；逐文件按 LF 换行计数，末行若无换行符仍计一行。空行和注释均计入。分类互斥：先按首行生成标记识别生成 mock，再识别基准、测试后缀、非测试夹具，其余列为实现与应用示例。
 
 | 类别 | 文件数 | 行数 | 识别规则 |
 | --- | ---: | ---: | --- |
-| 实现与应用示例 | 28 | 3,356 | 生成器、运行库、匹配器、CLI 和手写示例 |
-| 测试 | 38 | 4,646 | `*_test.mbt` 与 `*_wbtest.mbt`，不含有生成标记的 mock |
+| 实现与应用示例 | 28 | 3,400 | 生成器、运行库、匹配器、CLI 和手写示例 |
+| 测试 | 38 | 4,659 | `*_test.mbt` 与 `*_wbtest.mbt`，排除基准及生成 mock |
 | 基准 | 5 | 245 | `*_bench_test.mbt` |
 | 解析器输入夹具 | 5 | 165 | `tools/fixtures/` 中非测试后缀的 `.mbt` 源输入 |
 | 生成 mock 示例 | 8 | 836 | 首行包含 `由 moon-mock 生成`，单独统计，不视为手写实现 |
-| **总计** | **84** | **9,248** | 以上类别相加 |
+| **总计** | **84** | **9,305** | 以上类别相加 |
 
-非生成 MoonBit 源码共8,412行。`.mbti`、Markdown、JavaScript 工具、未跟踪文件和构建产物不计入。统计包括测试与空白注释，因此不能把9,248行描述成手写产品实现规模，也不能用行数替代测试质量或实际功能。
+非生成 MoonBit 源码共8,469行。`.mbti`、Markdown、JavaScript 工具、未跟踪文件和构建产物不计入。统计包括测试与空白注释，因此不能把9,305行描述成手写产品实现规模，也不能用行数替代测试质量或实际功能。
 
 ## 实际本地复核
 
-本轮在仓库基线实际运行了以下命令：
+本轮在当前工作树实际运行了以下命令：
 
 | 命令 | 结果 |
 | --- | --- |
-| `moon version --all` | `moon 0.1.20261028`、`moonc v0.10.18+6c83a7f62` |
-| `moon fmt --check` | 成功，`Finished. moon: no work to do` |
-| `moon check --target js --deny-warn` | 成功 |
-| `moon check --target native --deny-warn` | 成功 |
-| `moon test --target js --deny-warn` | 210/210 通过，0 失败 |
-| `moon test --target native --deny-warn` | 210/210 通过，0 失败 |
-| `moon build --target js --deny-warn` | 成功，生成 CLI JS 构建产物 |
-| `moon build --target native --deny-warn` | 成功，生成 CLI native 构建产物 |
-| `node tools/repository-check.mjs` | 通过，检查147个已跟踪文件和63个本地文档链接 |
+| `moon version --all` | `moon 0.1.20261126`、`moonc v1.0.0-rc1+3c0520448` |
+| `moon fmt --check` | 成功 |
+| `moon check --target js --deny-warn`；`moon check --target native --deny-warn` | 两目标均成功 |
+| `moon test --target js --deny-warn`；`moon test --target native --deny-warn` | 每目标 211/211 通过，0 失败 |
+| `moon build --target js --deny-warn`；`moon build --target native --deny-warn` | 两目标均成功 |
+| CI 扩展脚本 | CLI 每目标23条、工作流每目标29条、主分支消费1/1、兼容消费10/10、源码ZIP消费10/10 均通过 |
+| `node tools/repository-check.mjs` | 通过，检查147个已跟踪文件和64个本地文档链接 |
 
-CLI 批处理、独立消费方和发行 ZIP 的扩展验收结果沿用[测试记录](testing.md)及[0.2.0公开安装证据](releases/0.2.0-install.json)，不把本轮未重跑的项目写成新执行结果。GitHub Actions 的状态以对应链接的远程运行页面为准。
+本轮还实际执行了 CI 中的 CLI、工作流、两类独立消费方、基准构建和源码 ZIP 检查，结果见[测试记录](testing.md)。Windows native 编译上游 async C 文件时有 `EINVAL` 宏重定义提示，MoonBit `--deny-warn` 检查与测试无警告。推送后须补充当前 RC1 的远程 Actions 结果；历史 `0.2.0` 公开安装证据只说明既有发行包，不代表新编译器。`moon info` 已复核接口文件，RC1 只将旧 `derive` 及类型限定写法规范化，公开接口语义未变；独立消费方测试也通过。
 
 ## 范围与剩余事项
 

@@ -21,9 +21,10 @@ pub fn Controller::new() -> Controller {
 }
 
 ///|
+#derive(Debug)
 pub suberror VerificationError {
   VerificationFailed(String)
-} derive(Debug)
+}
 
 ///|
 pub extend VerificationError with Debug::{to_repr}

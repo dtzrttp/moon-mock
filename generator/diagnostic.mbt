@@ -1,8 +1,9 @@
 ///|
 /// 生成失败的文本诊断，供已有调用者匹配和呈现。
+#derive(Debug)
 pub suberror GenerationError {
   GenerationError(String)
-} derive(Debug)
+}
 
 ///|
 pub extend GenerationError with Debug::{to_repr}
@@ -10,13 +11,14 @@ pub extend GenerationError with Debug::{to_repr}
 ///|
 /// 由生成器在出错处构造的诊断。
 /// 行和列从 1 开始，文件级错误的行和列为 None。
+#derive(ToJson, Debug)
 pub struct GenerationDiagnostic {
   code : String
   message : String
   filename : String
   line : Int32?
   column : Int32?
-} derive(ToJson, Debug)
+}
 
 ///|
 pub extend GenerationDiagnostic with Debug::{to_repr}
