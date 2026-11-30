@@ -84,3 +84,9 @@ JS 与 native 均覆盖协作式异步执行。操作系统多线程共享 mock 
 同一提交 `22b77bcb79a03383f3bbb795a75554a22d408b37` 的 [GitHub Actions 运行 46378321250](https://github.com/dtzrttp/moon-mock/actions/runs/46378321250) 已在 Ubuntu 完成：JS job 用时 1分02秒，native job 用时 3分18秒，两个 job 均成功。远程工作流实际执行了固定版本安装、格式检查、JS/native 静态检查、全量测试、构建、CLI/批量流程、消费方、基准构建及 ZIP 消费检查。
 
 同日，版本更新提交 `d049513c4468255734c8e858154ed8967c1fd63b` 的 [GitHub Actions 运行 46380537158](https://github.com/dtzrttp/moon-mock/actions/runs/46380537158) 也已完成，JS/native 两个 job 均成功。该提交把 `moon.mod` 更新为 `0.2.1` 并固定 RC1 兼容依赖；`moon publish` 正式发布后，`node tools/registry-smoke.mjs 0.2.1` 从公开注册表重新安装包，双后端消费测试各10/10通过，原始证据见 `releases/0.2.1-install.json`。
+
+## 2026-11-30：0.2.2 安装说明修复验证
+
+把 `moon.mod` 升至 `0.2.2` 后，仓库检查捕获了 README 中旧的 `0.2.1` 安装版本。统一版本后检查通过。Windows 本地实际运行了 `moon fmt --check` 和 JS/native 的 `moon check`、`moon test`、`moon build`（加 `--deny-warn`），两个目标各 211/211 通过。对事务、传输、订单和缓存四个示例包分别执行 `moon test`，每个目标合计 30/30 通过。这 30 项包含在全仓 211 项中。[发行源码 CI](https://github.com/dtzrttp/moon-mock/actions/runs/46448868891)
+
+正式发布后，`node tools/registry-smoke.mjs 0.2.2` 的 JS/native 独立消费测试各 10/10 通过。实际执行 README 的 `moon add dtzrttp/moon-mock@0.2.2`，并核对下载包中的两条安装命令和许可文件。[安装证据](releases/0.2.2-install.json)
