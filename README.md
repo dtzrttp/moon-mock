@@ -15,7 +15,7 @@ moon-mock 把 MoonBit trait 生成类型安全的测试替身。测试可指定�
 | `docs/` | 使用说明、测试口径、发行证据、基准、采用记录和自查报告 |
 | `.github/workflows/ci.yml` | 固定 MoonBit 工具链，对 JS/native 运行格式、检查、测试、构建及消费方流程 |
 
-当前公开发行版本为 Mooncakes `0.2.0`，Git 标签为 [`v0.2.0`](https://github.com/dtzrttp/moon-mock/tree/v0.2.0)，对应源码提交 [`378d0e10f2d1bcd19faa8321ca34cf779fda933d`](https://github.com/dtzrttp/moon-mock/commit/378d0e10f2d1bcd19faa8321ca34cf779fda933d)，该发行版使用 MoonBit `0.10.18` 工具链。当前主分支固定 `moonc v1.0.0-rc1+3c0520448`，已完成本地双后端验证，CI 工作流也已更新为该版本；发行版与主分支的工具链状态分别记录。macOS、Wasm/WASI 等其他平台或后端尚未单独验证。
+当前公开发行版本为 Mooncakes `0.2.0`，Git 标签为 [`v0.2.0`](https://github.com/dtzrttp/moon-mock/tree/v0.2.0)，对应源码提交 [`378d0e10f2d1bcd19faa8321ca34cf779fda933d`](https://github.com/dtzrttp/moon-mock/commit/378d0e10f2d1bcd19faa8321ca34cf779fda933d)，该发行版使用 MoonBit `0.10.18` 工具链。当前主分支固定 `moonc v1.0.0-rc1+3c0520448`，本地与 GitHub Actions 的 JS/native 验证均已通过；对应远程结果见[Actions运行记录](https://github.com/dtzrttp/moon-mock/actions/runs/46378321250)。发行版与主分支的工具链状态分别记录。macOS、Wasm/WASI 等其他平台或后端尚未单独验证。
 
 ## 快速运行
 
@@ -169,7 +169,7 @@ moon-mock batch mocks.json --check
 
 ### 当前验证
 
-截至 2026-11-30，当前主分支和 CI 固定使用 `moonc v1.0.0-rc1+3c0520448`，本地 Windows 已对 JS/native 执行格式检查、静态检查、全量测试、构建及 CI 中的 CLI、工作流、消费方和发行 ZIP 检查。CI 对两个目标运行同一组检查。最新执行记录和复现命令见[测试口径与边界](docs/testing.md)，逐项仓库检查见[验收自查](docs/acceptance.md)。公开 `0.2.0` 发行包仍对应其原始 `0.10.18` 编译器验证；不要将其描述成已用 RC1 重建。
+截至 2026-11-30，当前主分支和 CI 固定使用 `moonc v1.0.0-rc1+3c0520448`，本地 Windows 已对 JS/native 执行格式检查、静态检查、全量测试、构建及 CI 中的 CLI、工作流、消费方和发行 ZIP 检查；GitHub Actions 的 JS/native job 也已通过。最新执行记录和复现命令见[测试口径与边界](docs/testing.md)，逐项仓库检查见[验收自查](docs/acceptance.md)。公开 `0.2.0` 发行包仍对应其原始 `0.10.18` 编译器验证；不要将其描述成已用 RC1 重建。
 
 `0.2.0` 已发布到公开 Mooncakes 注册表。发行源码提交、SHA-256、依赖解析和从公开注册表安装后的独立消费结果见[发行记录](docs/release.md)及[原始安装证据](docs/releases/0.2.0-install.json)。历史版 `0.1.0` 的数据保留在发行记录和带日期的文档中，不代表当前版本结果。
 

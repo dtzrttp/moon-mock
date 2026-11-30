@@ -70,7 +70,7 @@ JS 与 native 均覆盖协作式异步执行。操作系统多线程共享 mock 
 | `moon check --target js --deny-warn`；`moon check --target native --deny-warn` | 两个命令均成功，无 MoonBit 警告 |
 | `moon test --target js --deny-warn`；`moon test --target native --deny-warn` | 每个目标 211/211 通过，0 失败 |
 | `moon build --target js --deny-warn`；`moon build --target native --deny-warn` | 两个命令均成功 |
-| `node tools/repository-check.mjs` | 检查 147 个跟踪文件及 63 个本地文档链接，通过 |
+| `node tools/repository-check.mjs` | 检查 147 个跟踪文件及 64 个本地文档链接，通过 |
 | `node tools/cli-smoke.mjs js` / `native` | 每个目标 23 条命令通过 |
 | `node tools/workflow-smoke.mjs js` / `native` | 每个目标 29 条命令通过 |
 | `node tools/main-consumer-smoke.mjs js` / `native` | 每个目标 1/1 通过 |
@@ -79,3 +79,5 @@ JS 与 native 均覆盖协作式异步执行。操作系统多线程共享 mock 
 | `node tools/package-smoke.mjs js` / `native` | 每个目标从源码 ZIP 解压后构建与消费 10/10 通过 |
 
 首次独立 JS 消费方运行在下载既有依赖时遇到 TLS 连接提前关闭；不改源码重试后通过，随后 JS/native 消费方及打包测试均通过。Windows native 编译上游 async C 代码仍输出原有 `EINVAL` 宏重定义提示；MoonBit `--deny-warn` 检查和测试均无警告。公开 Mooncakes `0.2.0` 未重发，仍是先前 `0.10.18` 工具链下的发行证据。
+
+同一提交 `22b77bcb79a03383f3bbb795a75554a22d408b37` 的 [GitHub Actions 运行 46378321250](https://github.com/dtzrttp/moon-mock/actions/runs/46378321250) 已在 Ubuntu 完成：JS job 用时 1分02秒，native job 用时 3分18秒，两个 job 均成功。远程工作流实际执行了固定版本安装、格式检查、JS/native 静态检查、全量测试、构建、CLI/批量流程、消费方、基准构建及 ZIP 消费检查。

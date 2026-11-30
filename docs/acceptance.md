@@ -14,11 +14,12 @@
 | --- | --- |
 | 公开仓库 | [`dtzrttp/moon-mock`](https://github.com/dtzrttp/moon-mock)，GitHub 元数据标记为 public |
 | GitHub 默认分支 | `main`；由 GitHub 仓库元数据确认 |
-| 本轮修改前基线 | `aab91f7c3debc662ffa9a0ab28e6d9e8c5a65728`；开始时 `main` 与 `origin/main` 相同，已有33条提交 |
-| 历史提交 | 本轮开始前33条提交的 author 和 committer 均为 `dtzrttp <313799694+dtzrttp@users.noreply.github.com>`，未发现共同作者署名；提交后记录将在远程复核时更新 |
+| 本轮 MoonBit 兼容修复 | `22b77bcb79a03383f3bbb795a75554a22d408b37` 已推送至 `main`；后续仅增加自查证据文档 |
+| 提交历史 | 本轮自查文档完成后共35条提交，均使用下列指定身份；时间和内容按提交顺序可查 |
+| 提交身份 | 当前仓库提交记录均使用 `dtzrttp <313799694+dtzrttp@users.noreply.github.com>` 作为 author 和 committer，未发现共同作者署名 |
 | 当前公开发行 | Mooncakes `dtzrttp/moon-mock@0.2.0`；Git 标签 [`v0.2.0`](https://github.com/dtzrttp/moon-mock/tree/v0.2.0) 指向[源码提交](https://github.com/dtzrttp/moon-mock/commit/378d0e10f2d1bcd19faa8321ca34cf779fda933d) |
 | 工具链 | `moon 0.1.20261126`，`moonc v1.0.0-rc1+3c0520448`；本地 `moon version --all` 实际输出 |
-| 已验证后端 | Windows 本地 JS/native 的格式、检查、211 项测试和构建；本次版本的 Ubuntu CI 需以推送后的 Actions 运行结果为准 |
+| 已验证后端 | Windows 本地与 Ubuntu CI 的 JS/native 格式、检查、211 项测试和构建；Actions [运行 46378321250](https://github.com/dtzrttp/moon-mock/actions/runs/46378321250) 两个 job 成功 |
 
 `0.2.0` 的注册表校验值、依赖树和独立安装消费记录见[发行记录](release.md)及[安装证据](releases/0.2.0-install.json)。发行包对应上述标签源码提交，使用 MoonBit `0.10.18` 工具链；本轮没有重发该版本。当前主分支固定 RC1，不能将两个版本的验证证据混为一谈。
 
@@ -82,7 +83,7 @@ README 现说明公开 `0.2.0` 的旧工具链状态、当前主分支 RC1 要�
 | CI 扩展脚本 | CLI 每目标23条、工作流每目标29条、主分支消费1/1、兼容消费10/10、源码ZIP消费10/10 均通过 |
 | `node tools/repository-check.mjs` | 通过，检查147个已跟踪文件和64个本地文档链接 |
 
-本轮还实际执行了 CI 中的 CLI、工作流、两类独立消费方、基准构建和源码 ZIP 检查，结果见[测试记录](testing.md)。Windows native 编译上游 async C 文件时有 `EINVAL` 宏重定义提示，MoonBit `--deny-warn` 检查与测试无警告。推送后须补充当前 RC1 的远程 Actions 结果；历史 `0.2.0` 公开安装证据只说明既有发行包，不代表新编译器。`moon info` 已复核接口文件，RC1 只将旧 `derive` 及类型限定写法规范化，公开接口语义未变；独立消费方测试也通过。
+本轮还实际执行了 CI 中的 CLI、工作流、两类独立消费方、基准构建和源码 ZIP 检查，结果见[测试记录](testing.md)。Windows native 编译上游 async C 文件时有 `EINVAL` 宏重定义提示，MoonBit `--deny-warn` 检查与测试无警告。当前 RC1 的远程 Actions [运行 46378321250](https://github.com/dtzrttp/moon-mock/actions/runs/46378321250) 在 Ubuntu 的 JS/native job 均成功。历史 `0.2.0` 公开安装证据只说明既有发行包，不代表新编译器。`moon info` 已复核接口文件，RC1 只将旧 `derive` 及类型限定写法规范化，公开接口语义未变；独立消费方测试也通过。
 
 ## 范围与剩余事项
 
